@@ -1,0 +1,5 @@
+base = ""
+test_cmd = "pytest"
+acceptance = ["tests/test_pipeline.py"]
+touches = ["src/botkit/pipeline.py"]
+by_hand = false
