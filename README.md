@@ -32,7 +32,7 @@
 </p>
 
 > [!NOTE]
-> **Where this stands.** The design is finished and the repo skeleton and CI are in place. The parts are being built now, so Botkit does not run end to end yet and the experiment has no results. The [status](#status) section is kept current.
+> **Where this stands.** The design is finished and `botkit run` takes one ticket through the whole pipeline. The status page, the experiment and parallel runs are still being built, so the experiment has no results yet. The [status](#status) section is kept current.
 
 ## In 30 seconds
 
@@ -138,8 +138,8 @@ This is my thought process behind the main choices. The complete design is in [`
 - [x] Shared data shapes and the guard, written by hand
 - [x] Ticket reader
 - [x] Recorder
-- [ ] Verify, agent adapters with a fake runner, sandbox (planned)
-- [ ] Single ticket pipeline, end to end (planned)
+- [x] Verify, agent adapters with a fake runner, sandbox
+- [x] Single ticket pipeline, end to end
 - [ ] Status page for running tickets (planned)
 - [ ] Experiment harness: validation, runner, scorer (planned)
 - [ ] Experiment runs and results (planned)
@@ -147,7 +147,7 @@ This is my thought process behind the main choices. The complete design is in [`
 
 ## Run it
 
-Botkit does not run end to end yet. This sets up the repo and runs the current checks on Linux or on Windows through WSL2.
+This sets up the repo and runs the checks on Linux or on Windows through WSL2.
 
 ```bash
 git clone https://github.com/kenecu1/botkit.git
@@ -158,7 +158,16 @@ pip install -e ".[dev]"
 pytest
 ```
 
-A real run will also need git, the Claude Code CLI and the Codex CLI, both signed in.
+A real run needs git, Python 3.11 or newer, Claude Code signed in, and the Codex CLI signed in. If Codex is unavailable, the review is skipped.
+
+To run one ticket:
+
+1. Write `tickets/<id>/brief.md`. The `/brief` Claude Code skill can help.
+2. Run `/spec <id>` in Claude Code. It writes `spec.md`, `ticket.toml` and failing tests. Read the tests and check that they fail for the right reason.
+3. Commit them. Then set `base` in `ticket.toml` to that commit's hash (`git rev-parse HEAD`) and commit again. An empty `base` is refused for now.
+4. Run `botkit run <id>`. It prints the run folder and `PASS`, `FAIL`, `VIOLATION` or `ERROR`, and exits 0, 1, 2 or 3. Exit 4 means the run was refused before it started.
+5. Read `report.md` in the run folder.
+6. On `PASS`, write `tickets/<id>/explain.md` before reading the bot's summary. Then run `git apply <run folder>/change.patch`, run `pytest`, and commit with a `Co-Authored-By` line for the code the bot wrote.
 
 ## Repo map
 
