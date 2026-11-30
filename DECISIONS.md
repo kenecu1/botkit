@@ -1,6 +1,6 @@
 # Decisions
 
-One line per ticket.
+One line per decision.
 
 | Ticket | Decision | Alternative | Why |
 |---|---|---|---|
