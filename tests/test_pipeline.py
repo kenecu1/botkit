@@ -351,3 +351,103 @@ def test_commit_then_timeout_is_violation_not_error(repo, monkeypatch, home):
     assert code == 2
     assert verdict["outcome"] == "VIOLATION"
     assert (run / "guard.json").is_file()
+
+
+# T007-watch: end lines in steps.jsonl carry ok and note
+
+def end_lines(run):
+    lines = [json.loads(line) for line in (run / "steps.jsonl").read_text().splitlines()]
+    return {line["step"]: (line["ok"], line["note"]) for line in lines if line["event"] == "end"}
+
+
+def test_pass_run_writes_ok_and_note_on_every_end_line(repo, tmp_path):
+    runs_root = tmp_path / "runs"
+    base = git(repo, "rev-parse", "HEAD")
+
+    run_ticket(str(repo), TICKET, str(runs_root), runner=FakeRunner(build=writes(GOOD_CODE)))
+
+    [run] = list((runs_root / repo.name / TICKET).iterdir())
+    assert end_lines(run) == {
+        "clone": (True, f"base {base[:7]}"),
+        "snapshot": (True, "saved"),
+        "build": (True, "done"),
+        "snapshot_after": (True, "no guard problems"),
+        "export": (True, "1 file in patch"),
+        "verify": (True, "1 of 1 passed"),
+        "review": (True, "0 bugs, 0 risks"),
+        "record": (True, "PASS"),
+    }
+
+
+def test_failing_tests_write_verify_not_ok_with_the_count(repo, monkeypatch, home):
+    run_main(repo, monkeypatch, FakeRunner(build=writes(BAD_CODE)))
+
+    run, _ = only_verdict(home, repo)
+    assert end_lines(run)["verify"] == (False, "0 of 1 passed")
+    assert end_lines(run)["record"] == (True, "FAIL")
+
+
+def test_step_that_raises_writes_not_ok_with_the_error_text(repo, monkeypatch, home):
+    run_main(repo, monkeypatch, FakeRunner(build_raises=subprocess.TimeoutExpired(["claude"], 1200)))
+
+    run, verdict = only_verdict(home, repo)
+    ok, note = end_lines(run)["build"]
+    assert ok is False
+    assert note == verdict["reason"]
+
+
+# T007-watch: botkit watch on the command line
+
+def finished_run(folder):
+    folder.mkdir(parents=True)
+    (folder / "steps.jsonl").write_text(
+        json.dumps({"step": "record", "event": "start", "time": "2026-11-30T18:02:00+00:00"}) + "\n"
+        + json.dumps({"step": "record", "event": "end", "time": "2026-11-30T18:02:01+00:00",
+                      "ok": True, "note": "PASS"}) + "\n"
+    )
+    (folder / "verdict.json").write_text(json.dumps({"outcome": "PASS", "reason": None}))
+    return folder
+
+
+def test_main_watch_on_a_finished_run_shows_it_and_exits_0(tmp_path, capsys):
+    run = finished_run(tmp_path / "run")
+
+    code = main(["watch", str(run)])
+
+    assert code == 0
+    out = capsys.readouterr().out
+    assert "PASS  tests passed   total 1s" in out
+    assert str(run) in out
+
+
+def test_main_watch_latest_finds_the_newest_run_under_home(home, capsys):
+    runs = home / ".botkit" / "runs"
+    finished_run(runs / "botkit" / "T006-pipeline" / "20261130T031211.175444Z")
+    newest = finished_run(runs / "botkit" / "T007-watch" / "20261130T180200.000001Z")
+
+    code = main(["watch", "--latest"])
+
+    assert code == 0
+    assert str(newest) in capsys.readouterr().out
+
+
+def test_main_watch_missing_run_folder_is_refused_with_exit_4(tmp_path, capsys):
+    code = main(["watch", str(tmp_path / "no_such_run")])
+
+    assert code == 4
+    assert "run folder does not exist" in capsys.readouterr().err
+
+
+def test_main_watch_latest_with_no_runs_is_refused_with_exit_4(home, capsys):
+    code = main(["watch", "--latest"])
+
+    assert code == 4
+    assert "no runs found" in capsys.readouterr().err
+
+
+@pytest.mark.parametrize("argv", [["watch"], ["watch", "a", "b"]])
+def test_bad_watch_command_line_is_refused_with_exit_4(argv, capsys):
+    code = main(argv)
+
+    assert code == 4
+    assert "botkit watch" in capsys.readouterr().err

@@ -249,3 +249,18 @@ def test_report_warns_when_patch_touched_files_outside_touches(tmp_path):
     assert "WARNING" in read_text(with_files)
     assert "src/botkit/other.py" in read_text(with_files)
     assert "WARNING" not in read_text(empty)
+
+
+# T007-watch, brief Outputs: steps.jsonl gets two fields on end lines
+def test_add_step_writes_ok_and_note_after_time_when_given(tmp_path):
+    run_path = str(tmp_path / "run")
+
+    add_step(run_path, "verify", "start", "2026-11-30T18:02:00Z")
+    add_step(run_path, "verify", "end", "2026-11-30T18:02:02Z", ok=True, note="5 of 5 passed")
+
+    lines = read_text(os.path.join(run_path, "steps.jsonl")).splitlines()
+    assert lines[0] == json.dumps({"step": "verify", "event": "start", "time": "2026-11-30T18:02:00Z"})
+    assert lines[1] == json.dumps({
+        "step": "verify", "event": "end", "time": "2026-11-30T18:02:02Z",
+        "ok": True, "note": "5 of 5 passed",
+    })

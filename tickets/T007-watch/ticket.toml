@@ -1,0 +1,5 @@
+base = ""
+test_cmd = "pytest"
+acceptance = ["tests/test_watch.py", "tests/test_record.py", "tests/test_pipeline.py"]
+touches = ["src/botkit/watch.py", "src/botkit/pipeline.py", "src/botkit/record.py"]
+by_hand = false
