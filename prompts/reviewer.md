@@ -10,6 +10,7 @@ You do not judge style
 Brief - Humans goals and examples
 Spec - the exact signatures, inputs, outputs and edge cases.
 Diff - The code that changed or was altered
+Test output - what the human's tests printed when Botkit ran them on this change
 ## Steps
 1. read the brief
 2. read the spec
