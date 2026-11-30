@@ -1,4 +1,4 @@
-base = ""
+base = "49c6ad958297156d65086e9cb5a5c54b0c703659"
 test_cmd = "pytest"
 acceptance = ["tests/test_watch.py", "tests/test_record.py", "tests/test_pipeline.py"]
 touches = ["src/botkit/watch.py", "src/botkit/pipeline.py", "src/botkit/record.py"]
