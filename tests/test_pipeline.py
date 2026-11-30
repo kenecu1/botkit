@@ -362,7 +362,7 @@ def end_lines(run):
 
 def test_pass_run_writes_ok_and_note_on_every_end_line(repo, tmp_path):
     runs_root = tmp_path / "runs"
-    base = git(repo, "rev-parse", "HEAD")
+    base = git(repo, "rev-parse", "HEAD~1")
 
     run_ticket(str(repo), TICKET, str(runs_root), runner=FakeRunner(build=writes(GOOD_CODE)))
 
