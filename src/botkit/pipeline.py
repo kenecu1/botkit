@@ -1,13 +1,14 @@
 """Run one ticket from start to verdict: clone, build, guard, export, verify, review, decide, record."""
 
 import os
+import re
 import subprocess
 import sys
 import time
 import tomllib
 from datetime import datetime, timezone
 
-from botkit import agents, decide, guard, record, sandbox, ticket, verify
+from botkit import agents, decide, guard, record, sandbox, ticket, verify, watch
 from botkit.shapes import Verdict
 
 INSTALL = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -23,7 +24,8 @@ DEFAULT_SETTINGS = {
 }
 EXIT_CODES = {"PASS": 0, "FAIL": 1, "VIOLATION": 2, "ERROR": 3}
 REFUSED = 4
-USAGE = "usage: botkit run <ticket_name>"
+USAGE = "usage: botkit run <ticket_name> | botkit watch <run_folder> | botkit watch --latest"
+SUMMARY_COUNT = re.compile(r"(\d+) (passed|failed|errors?)\b")
 
 
 def _now():
@@ -97,13 +99,108 @@ def _refuse_or_read(repo_path, ticket_name):
     return tk, _load_settings()
 
 
+def _count(n, word):
+    """Return n and word, adding s unless n is exactly 1."""
+    if n == 1:
+        return f"{n} {word}"
+    return f"{n} {word}s"
+
+
+def _clone_note(base):
+    """Return ok and the clone note naming the first 7 characters of base."""
+    return True, f"base {base[:7]}"
+
+
+def _guard_note(problems):
+    """Return ok when there are no guard problems, and a note counting them."""
+    if not problems:
+        return True, "no guard problems"
+    return False, _count(len(problems), "guard problem")
+
+
+def _export_note(result):
+    """Return ok and a note counting the files in the exported patch."""
+    patch = result[0]
+    files = [line for line in patch.splitlines() if line.startswith("diff --git ")]
+    return True, f"{_count(len(files), 'file')} in patch"
+
+
+def _summary_counts(output):
+    """Return (passed, total) from the last pytest summary line in output, or (0, 0) if none."""
+    for line in reversed(output.splitlines()):
+        found = SUMMARY_COUNT.findall(line)
+        if found:
+            passed = 0
+            total = 0
+            for number, word in found:
+                total += int(number)
+                if word == "passed":
+                    passed += int(number)
+            return passed, total
+    return 0, 0
+
+
+def _verify_note(result):
+    """Return whether tests passed and a note like "5 of 5 passed"."""
+    passed, _, output = result
+    count, total = _summary_counts(output)
+    return passed is True, f"{count} of {total} passed"
+
+
+def _review_note(review):
+    """Return ok and a note counting bugs and risks, or saying the review is unavailable."""
+    if review is None:
+        return True, "review unavailable"
+    severities = [f.severity for f in review.findings]
+    bugs = _count(severities.count("bug"), "bug")
+    risks = _count(severities.count("risk"), "risk")
+    return True, f"{bugs}, {risks}"
+
+
+def _saved_note(result):
+    """Return ok and the snapshot note."""
+    return True, "saved"
+
+
+def _done_note(result):
+    """Return ok and the build note."""
+    return True, "done"
+
+
+def _record_note(verdict):
+    """Return ok and the run's outcome as the note."""
+    return True, verdict.outcome
+
+
+STEP_NOTES = {
+    "clone": _clone_note,
+    "snapshot": _saved_note,
+    "build": _done_note,
+    "snapshot_after": _guard_note,
+    "export": _export_note,
+    "verify": _verify_note,
+    "review": _review_note,
+    "record": _record_note,
+}
+
+
 def _step(run, name, action, *args):
     """Call action(*args) between start and end lines in steps.jsonl and return its result."""
     record.add_step(run, name, "start", _now())
     try:
-        return action(*args)
-    finally:
-        record.add_step(run, name, "end", _now())
+        result = action(*args)
+        ok, note = STEP_NOTES[name](result)
+    except BaseException as exc:
+        record.add_step(run, name, "end", _now(), ok=False, note=_error_text(exc))
+        raise
+    record.add_step(run, name, "end", _now(), ok=ok, note=note)
+    return result
+
+
+def _clone(repo_path, base, clone):
+    """Make the clone at base and return base for the clone note."""
+    sandbox.make_clone(repo_path, base, clone)
+    return base
 
 
 def _snapshot_both(clone, repo_path):
@@ -211,7 +308,7 @@ def _run_steps(run, clone, repo_path, tk, settings, runner):
     before = None
 
     try:
-        _step(run, "clone", sandbox.make_clone, repo_path, tk.base, clone)
+        _step(run, "clone", _clone, repo_path, tk.base, clone)
         before = _step(run, "snapshot", _snapshot_both, clone, repo_path)
         _step(run, "build", _build, run, clone, tk, settings, runner)
     except Exception as exc:
@@ -280,10 +377,24 @@ def _latest_run(repo_path, ticket_name):
     return os.path.join(folder, sorted(os.listdir(folder))[-1])
 
 
+def _watch_main(target):
+    """Watch the given run folder, or the newest run for --latest, and return the exit code."""
+    try:
+        if target == "--latest":
+            target = watch.latest_run(_default_runs_root())
+        watch.watch(target)
+    except FileNotFoundError as exc:
+        print(_error_text(exc), file=sys.stderr)
+        return REFUSED
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
-    """Run `botkit run <ticket_name>` from the current repo and return the exit code."""
+    """Run `botkit run <ticket_name>` or `botkit watch` and return the exit code."""
     if argv is None:
         argv = sys.argv[1:]
+    if len(argv) == 2 and argv[0] == "watch":
+        return _watch_main(argv[1])
     if len(argv) != 2 or argv[0] != "run":
         print(USAGE, file=sys.stderr)
         return REFUSED
