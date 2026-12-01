@@ -37,7 +37,7 @@ Steps:
 8. Explain
   - If tickets/<name>/explain.md does not exist, make it with:
     - "# <name> explain"
-    - "Tier: <A, B or C> (<one line reason>)", picked using docs/tiers.md. I can change it
+    - "Tier: <A, B or C> (<one line reason>)", picked using docs/tiers.md. I can change it. Use section 8.
     - One "## <file>" heading per file in change.patch, each with one empty bullet
     - "## Interface" listing only public functions (no leading underscore), copied from the code
     - An empty "## Compared with the bot's summary" heading
