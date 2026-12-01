@@ -32,8 +32,26 @@ Steps:
   - Every 30 seconds, show which step it is on from the newest steps.jsonl in ~/.botkit/runs/
 7. Result
   - Show the outcome, the reason, and the findings from report.md
-  - PASS: list the changed files. Say "Fill in explain.md, then apply and commit with the coauthor line." Stop
-  - Anything else: show the reason and the last 20 lines of output. Ask if the brief, spec or tests need fixing. Stop
+  - Anything but PASS: show the reason and the last 20 lines of output. Ask if the brief, spec or tests need fixing. Stop
+  - PASS: go to step 8
+8. Explain
+  - If tickets/<name>/explain.md does not exist, make it with:
+    - "# <name> explain" and an empty "Tier:" line
+    - One "## <file>" heading per file in change.patch, each with one empty bullet
+    - "## Interface" listing each new or changed function signature, copied from the code
+    - An empty "## Compared with the bot's summary" heading
+  - Do not write any explanation. Do not show me the bot's summary yet
+  - Say "Explain each file in your own words, then say done." Wait for done
+9. Compare
+  - Read my explain.md, change.patch, and the summary in build.json
+  - List, each with file and line:
+    - Missed: things the code does that I did not mention
+    - Wrong: things I said that the code does not do
+    - Weak spots: cases the code handles badly
+    - Untested: behavior no acceptance test checks
+    - Summary wrong: things the bot's summary claims that the code does not do
+  - Do not edit my explain.md. I add the items in my own words
+  - Say "Apply the patch and commit with the coauthor line when ready." Stop
 
 Rules:
 1. Never commit, push, merge, or apply change.patch
