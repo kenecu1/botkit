@@ -6,7 +6,7 @@ import pytest
 
 from botkit.watch import latest_run, print_screen, read_steps, read_verdict, render, watch
 
-CLEAR = "\033[H\033[2J"
+CLEAR = "\033[H\033[2J\033[3J"
 T0 = datetime(2026, 11, 30, 18, 2, 0, tzinfo=timezone.utc)
 
 
