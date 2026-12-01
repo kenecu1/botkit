@@ -5,7 +5,7 @@ import os
 import time
 from datetime import datetime, timezone
 
-CLEAR = "\033[H\033[2J"
+CLEAR = "\033[H\033[2J\033[3J"
 
 
 def read_steps(path: str) -> list[dict]:
