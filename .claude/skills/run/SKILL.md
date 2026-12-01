@@ -64,6 +64,20 @@ Steps:
 - Run the acceptance tests and show the result
 - Show me this command to run myself, and stop:
   git add <files> tickets/<name>/explain.md && git commit -m "<name>: <one line>" -m "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
+11. PR
+  - Fill .github/pull_request_template.md using only text that already exists:
+    - What this PR does: the first line of brief.md
+    - Ticket: tickets/<name>/
+    - Tests pass: leave unchecked
+    - Guard clean: check it if verdict.json has no guard problems
+    - Explain card: check it and copy the Tier line from explain.md
+    - Coauthor line: check it if my last commit has the Co-Authored-By line
+    - Notes: copy the Weak spots and Untested lines from explain.md
+  - Do not write new sentences
+  - Save it to pr_body.md in the run folder, not the repo
+  - Show me these commands to run myself, and stop:
+    git push -u origin HEAD
+    gh pr create --title "<name>: <first line of brief>" --body-file <path to pr_body.md>
 
 Rules:
 1. Never commit, push, merge, or apply change.patch
