@@ -33,11 +33,17 @@ def _write_json(path, value):
         json.dump(value, f, indent=2)
 
 
-def add_step(run_path: str, step: str, event: Literal["start", "end"], time: str) -> str:
-    """Append one step event as a JSON line to steps.jsonl and return its path."""
+def add_step(run_path: str, step: str, event: Literal["start", "end"], time: str,
+             ok: bool | None = None, note: str | None = None) -> str:
+    """Append one step event, with ok and note when given, as a JSON line to steps.jsonl and return its path."""
     os.makedirs(run_path, exist_ok=True)
     path = os.path.join(run_path, "steps.jsonl")
-    line = json.dumps({"step": step, "event": event, "time": time})
+    data = {"step": step, "event": event, "time": time}
+    if ok is not None:
+        data["ok"] = ok
+    if note is not None:
+        data["note"] = note
+    line = json.dumps(data)
     with open(path, "a", encoding="utf-8") as f:
         f.write(line + "\n")
     return path
