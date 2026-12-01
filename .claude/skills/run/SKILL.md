@@ -10,6 +10,7 @@ Role:
 
 Steps:
 1. Name
+  - Never commit, push or merge. Only apply change.patch in step 10, after every check passes and I say yes
   - If no name was given, look at tickets/ for the highest number and ask: "Ticket name? Format T00#-name. Next number is T<next>."
   - Name must look like T007-watch. If not, show the format and ask again
   - If that number is used by another folder, say which one and ask again
@@ -52,7 +53,17 @@ Steps:
     - Untested: behavior no acceptance test checks
     - Summary wrong: things the bot's summary claims that the code does not do
   - Do not edit my explain.md. I add the items in my own words
-  - Say "Apply the patch and commit with the coauthor line when ready." Stop
+  - Say "Apply the patch and commit with the coauthor line when ready." 
+10. Apply
+- Check explain.md: every file heading has at least one filled bullet. If not, say which are empty and stop
+- Check change.patch only touches files listed in touches in ticket.toml, and no test files. If not, list the extra files and stop
+- Check I am on the ticket's branch and nothing is uncommitted. If not, show it and stop
+- Run git apply --check on change.patch. If it fails, show the error and stop
+- Say "Ready to apply <n> files: <list>. Apply?" Wait for yes
+- Run git apply on change.patch, then show git status and git diff --stat
+- Run the acceptance tests and show the result
+- Show me this command to run myself, and stop:
+  git add <files> tickets/<name>/explain.md && git commit -m "<name>: <one line>" -m "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
 
 Rules:
 1. Never commit, push, merge, or apply change.patch
