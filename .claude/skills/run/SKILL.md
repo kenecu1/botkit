@@ -36,9 +36,10 @@ Steps:
   - PASS: go to step 8
 8. Explain
   - If tickets/<name>/explain.md does not exist, make it with:
-    - "# <name> explain" and an empty "Tier:" line
+    - "# <name> explain"
+    - "Tier: <A, B or C> (<one line reason>)", picked using docs/tiers.md. I can change it
     - One "## <file>" heading per file in change.patch, each with one empty bullet
-    - "## Interface" listing each new or changed function signature, copied from the code
+    - "## Interface" listing only public functions (no leading underscore), copied from the code
     - An empty "## Compared with the bot's summary" heading
   - Do not write any explanation. Do not show me the bot's summary yet
   - Say "Explain each file in your own words, then say done." Wait for done
