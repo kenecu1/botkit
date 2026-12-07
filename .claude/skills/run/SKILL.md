@@ -21,7 +21,9 @@ Steps:
   - Spec not committed yet: go to step 5
   - Otherwise: go to step 6
   - Tell me which step you are starting at
-3. Brief: follow .claude/skills/brief/SKILL.md for this ticket. Wait for my OK
+3. Brief
+  - If tickets/<name>/time.log has no start line, run: echo "start $(date +%s)" >> tickets/<name>/time.log
+  - Follow .claude/skills/brief/SKILL.md for this ticket. Wait for my OK
 4. Spec: follow .claude/skills/spec/SKILL.md for this ticket. Wait for my OK
 5. My commit
   - Run the new tests and show me they fail
@@ -62,8 +64,10 @@ Steps:
 - Say "Ready to apply <n> files: <list>. Apply?" Wait for yes
 - Run git apply on change.patch, then show git status and git diff --stat
 - Run the acceptance tests and show the result
+- If they pass, run: echo "end $(date +%s)" >> tickets/<name>/time.log
+- Show the total with: awk '/^start/{s=$2} /^end/{e=$2} END{printf "%.1f minutes\n",(e-s)/60}' tickets/<name>/time.log
 - Show me this command to run myself, and stop:
-  git add <files> tickets/<name>/explain.md && git commit -m "<name>: <one line>" -m "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
+  git add <files> tickets/<name>/explain.md tickets/<name>/time.log && git commit -m "<name>: <one line>" -m "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
 11. PR
   - Fill .github/pull_request_template.md using only text that already exists:
     - What this PR does: the first line of brief.md

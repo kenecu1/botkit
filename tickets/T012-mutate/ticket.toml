@@ -1,0 +1,5 @@
+base = ""
+test_cmd = "pytest"
+acceptance = ["tests/test_mutate.py"]
+touches = ["src/botkit/experiment/mutate.py"]
+by_hand = false
