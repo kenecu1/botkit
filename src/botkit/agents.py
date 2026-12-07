@@ -238,6 +238,7 @@ def review(prompt: str, model: str, timeout: float, out_path: str, cwd: str,
     args = [
         "codex", "exec", "-m", model, "-s", "read-only", "--ephemeral",
         "--ignore-user-config", "--ignore-rules",
+        "-c", 'approval_policy="never"',
         "--output-schema", SCHEMA_PATH,
         "-o", review_path,
         "--json", "-",
