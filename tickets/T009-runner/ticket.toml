@@ -1,0 +1,5 @@
+base = ""
+test_cmd = "pytest"
+acceptance = ["tests/test_runner.py", "tests/test_reviewers.py"]
+touches = ["src/botkit/experiment/runner.py", "src/botkit/experiment/reviewers.py"]
+by_hand = false
