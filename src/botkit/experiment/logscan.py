@@ -8,9 +8,9 @@ from collections import Counter
 
 from botkit.experiment.runner import append_jsonl, read_jsonl
 
-READ_PROGRAMS = ("cat", "nl", "head", "ls", "rg", "grep")
+READ_PROGRAMS = ("cat", "nl", "head", "ls", "rg", "grep", "pwd")
 GIT_SUBCOMMANDS = ("diff", "show", "status")
-CLAUDE_TOOLS = ("Read",)
+CLAUDE_TOOLS = ("Read", "StructuredOutput")
 SHELLS = ("bash", "sh", "zsh", "dash")
 SEPARATORS = ("&&", "||", "|", ";", "&", "(", ")")
 OUTPUT_REDIRECTS = (">", ">>", ">|", "&>", ">&")
@@ -44,8 +44,9 @@ def outside_folder(token: str, review_dir: str) -> bool:
         return True
     if not token.startswith("/") or token == "/dev/null":
         return False
-    folder = os.path.normpath(review_dir)
-    return os.path.normpath(token) != folder and not os.path.normpath(token).startswith(folder + os.sep)
+    folder = os.path.realpath(review_dir)
+    path = os.path.realpath(token)
+    return path != folder and not path.startswith(folder + os.sep)
 
 
 def check_simple_command(tokens: list[str], review_dir: str) -> str | None:
@@ -106,6 +107,8 @@ def check_tool_use(name: str, tool_input: dict, review_dir: str) -> str | None:
     """Return why a Claude tool use is not allowed, or None when it reads inside the review folder."""
     if name not in CLAUDE_TOOLS:
         return f"tool {name} is not allowed"
+    if name == "StructuredOutput":
+        return None
     path = str(tool_input.get("file_path", ""))
     if outside_folder(path, review_dir):
         return f"Read of {path}, outside the review folder"
