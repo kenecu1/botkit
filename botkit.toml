@@ -1,7 +1,7 @@
 # Defaults from docs/design.md. Change here, not in code.
 home = "~/.botkit"
 builder_model = "claude-opus-5-5"
-reviewer_model = "gpt-6-luna"  # used while building; switch to gpt-6.1-sol before the experiment runs
+reviewer_model = "gpt-6.2-astra"
 max_turns = 60
 builder_timeout_s = 1200
 reviewer_timeout_s = 600
