@@ -1,0 +1,5 @@
+base = ""
+test_cmd = "pytest"
+acceptance = ["tests/test_scorer.py"]
+touches = ["src/botkit/experiment/scorer.py"]
+by_hand = true
