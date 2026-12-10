@@ -47,7 +47,7 @@ def test_risk_finding_in_117():
 
     assert result["caught"] is False
     assert result["loose_caught"] is False
-    assert result["other_bug_findings"] == 0
+    assert result["other_bug_findings"] == 0    
 
 
 def test_clean_version():
