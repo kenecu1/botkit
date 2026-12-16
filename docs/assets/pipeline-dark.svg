@@ -1,1 +1,149 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 316" width="960" height="316" role="img" aria-labelledby="t d"><title id="t">One ticket moving through Botkit</title><desc id="d">Animated diagram. A ticket moves from a brief the human writes, to a spec and tests the human approves, into a throwaway clone where Claude Code builds it. A guard compares git state before and after, the human's tests decide pass or fail, and Codex reviews as advice only. The human explains each file in their own words, then applies the patch and commits.</desc><style>.title { font: 600 15px -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; fill: #e6edf3; }.hint { font: 400 12.5px -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; fill: #9198a1; }.name { font: 600 15px -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; fill: #e6edf3; }.who { font: 400 12px -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; fill: #9198a1; }.state { font: 700 14px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }.desc { font: 400 14px -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; fill: #e6edf3; }.tok { font: 600 11.5px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #0d1117; }.lane { font: 400 11.5px -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; fill: #d29922; }.anim { animation-duration: 26.0s; animation-iteration-count: infinite; animation-timing-function: ease-in-out; }.glow, .cap { opacity: 0; }.static { display: none; }@media (prefers-reduced-motion: reduce) { .anim { animation: none !important; } .token, .cap { display: none; } .static { display: inline; } }@keyframes glow_0 { 0.00% { opacity: 1; } 10.00% { opacity: 1; } 11.35% { opacity: 0; } 100.00% { opacity: 0; } } .glow_0 { animation-name: glow_0; }@keyframes cap_0 { 0.00% { opacity: 1; } 10.38% { opacity: 1; } 11.35% { opacity: 0; } 100.00% { opacity: 0; } } .cap_0 { animation-name: cap_0; }@keyframes glow_1 { 0.00% { opacity: 0; } 11.73% { opacity: 0; } 13.08% { opacity: 1; } 21.73% { opacity: 1; } 23.08% { opacity: 0; } 100.00% { opacity: 0; } } .glow_1 { animation-name: glow_1; }@keyframes cap_1 { 0.00% { opacity: 0; } 11.73% { opacity: 0; } 13.08% { opacity: 1; } 22.12% { opacity: 1; } 23.08% { opacity: 0; } 100.00% { opacity: 0; } } .cap_1 { animation-name: cap_1; }@keyframes glow_2 { 0.00% { opacity: 0; } 23.46% { opacity: 0; } 24.81% { opacity: 1; } 33.46% { opacity: 1; } 34.81% { opacity: 0; } 100.00% { opacity: 0; } } .glow_2 { animation-name: glow_2; }@keyframes cap_2 { 0.00% { opacity: 0; } 23.46% { opacity: 0; } 24.81% { opacity: 1; } 33.85% { opacity: 1; } 34.81% { opacity: 0; } 100.00% { opacity: 0; } } .cap_2 { animation-name: cap_2; }@keyframes glow_3 { 0.00% { opacity: 0; } 35.19% { opacity: 0; } 36.54% { opacity: 1; } 45.19% { opacity: 1; } 46.54% { opacity: 0; } 100.00% { opacity: 0; } } .glow_3 { animation-name: glow_3; }@keyframes cap_3 { 0.00% { opacity: 0; } 35.19% { opacity: 0; } 36.54% { opacity: 1; } 45.58% { opacity: 1; } 46.54% { opacity: 0; } 100.00% { opacity: 0; } } .cap_3 { animation-name: cap_3; }@keyframes glow_4 { 0.00% { opacity: 0; } 46.92% { opacity: 0; } 48.27% { opacity: 1; } 56.92% { opacity: 1; } 58.27% { opacity: 0; } 100.00% { opacity: 0; } } .glow_4 { animation-name: glow_4; }@keyframes cap_4 { 0.00% { opacity: 0; } 46.92% { opacity: 0; } 48.27% { opacity: 1; } 57.31% { opacity: 1; } 58.27% { opacity: 0; } 100.00% { opacity: 0; } } .cap_4 { animation-name: cap_4; }@keyframes glow_5 { 0.00% { opacity: 0; } 58.65% { opacity: 0; } 60.00% { opacity: 1; } 68.65% { opacity: 1; } 70.00% { opacity: 0; } 100.00% { opacity: 0; } } .glow_5 { animation-name: glow_5; }@keyframes cap_5 { 0.00% { opacity: 0; } 58.65% { opacity: 0; } 60.00% { opacity: 1; } 69.04% { opacity: 1; } 70.00% { opacity: 0; } 100.00% { opacity: 0; } } .cap_5 { animation-name: cap_5; }@keyframes glow_6 { 0.00% { opacity: 0; } 70.38% { opacity: 0; } 71.73% { opacity: 1; } 80.38% { opacity: 1; } 81.73% { opacity: 0; } 100.00% { opacity: 0; } } .glow_6 { animation-name: glow_6; }@keyframes cap_6 { 0.00% { opacity: 0; } 70.38% { opacity: 0; } 71.73% { opacity: 1; } 80.77% { opacity: 1; } 81.73% { opacity: 0; } 100.00% { opacity: 0; } } .cap_6 { animation-name: cap_6; }@keyframes glow_7 { 0.00% { opacity: 0; } 82.12% { opacity: 0; } 83.46% { opacity: 1; } 98.46% { opacity: 1; } 99.81% { opacity: 0; } 100.00% { opacity: 0; } } .glow_7 { animation-name: glow_7; }@keyframes cap_7 { 0.00% { opacity: 0; } 82.12% { opacity: 0; } 83.46% { opacity: 1; } 98.85% { opacity: 1; } 99.81% { opacity: 0; } 100.00% { opacity: 0; } } .cap_7 { animation-name: cap_7; }@keyframes tokenmove { 0.00% { transform: translate(36.0px, 209px); } 10.00% { transform: translate(36.0px, 209px); } 13.46% { transform: translate(148.0px, 209px); } 21.73% { transform: translate(148.0px, 209px); } 25.19% { transform: translate(260.0px, 209px); } 33.46% { transform: translate(260.0px, 209px); } 36.92% { transform: translate(372.0px, 209px); } 45.19% { transform: translate(372.0px, 209px); } 48.65% { transform: translate(484.0px, 209px); } 56.92% { transform: translate(484.0px, 209px); } 60.38% { transform: translate(596.0px, 209px); } 68.65% { transform: translate(596.0px, 209px); } 72.12% { transform: translate(708.0px, 209px); } 80.38% { transform: translate(708.0px, 209px); } 83.85% { transform: translate(820.0px, 209px); } 98.46% { transform: translate(820.0px, 209px); } 100.00% { transform: translate(820.0px, 209px); } } .token { animation-name: tokenmove; }@keyframes tokenfade { 0% { opacity: 0; } 2% { opacity: 1; } 97% { opacity: 1; } 100% { opacity: 0; } } .tokenfade { animation-name: tokenfade; animation-timing-function: linear; }</style><rect x="0.5" y="0.5" width="959" height="315" rx="12" fill="#0d1117" stroke="#30363d"/><text class="title" x="40" y="42">One ticket moving through Botkit</text><text class="hint" x="920" y="42" text-anchor="end">example run that ends in PASS</text><rect x="256" y="76" width="448" height="118" rx="12" fill="none" stroke="#d29922" stroke-width="1.4" stroke-dasharray="5 5"/><text class="lane" x="266" y="94">throwaway clone, no remote, runs with no human</text><path d="M139 143 H148 M144 139 L149 143 L144 147" fill="none" stroke="#9198a1" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M251 143 H260 M256 139 L261 143 L256 147" fill="none" stroke="#9198a1" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M363 143 H372 M368 139 L373 143 L368 147" fill="none" stroke="#9198a1" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M475 143 H484 M480 139 L485 143 L480 147" fill="none" stroke="#9198a1" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M587 143 H596 M592 139 L597 143 L592 147" fill="none" stroke="#9198a1" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M699 143 H708 M704 139 L709 143 L704 147" fill="none" stroke="#9198a1" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M811 143 H820 M816 139 L821 143 L816 147" fill="none" stroke="#9198a1" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><rect x="40" y="104" width="96" height="78" rx="10" fill="#161b22" stroke="#30363d"/><rect class="glow anim glow_0" x="40" y="104" width="96" height="78" rx="10" fill="#1c1f3d" stroke="#8b93ff" stroke-width="2"/><text class="name" x="88.0" y="138" text-anchor="middle">Brief</text><text class="who" x="88.0" y="159" text-anchor="middle">you write it</text><rect x="152" y="104" width="96" height="78" rx="10" fill="#161b22" stroke="#30363d"/><rect class="glow anim glow_1" x="152" y="104" width="96" height="78" rx="10" fill="#1c1f3d" stroke="#8b93ff" stroke-width="2"/><text class="name" x="200.0" y="138" text-anchor="middle">Tests</text><text class="who" x="200.0" y="159" text-anchor="middle">you approve</text><rect x="264" y="104" width="96" height="78" rx="10" fill="#161b22" stroke="#30363d"/><rect class="glow anim glow_2" x="264" y="104" width="96" height="78" rx="10" fill="#1c1f3d" stroke="#8b93ff" stroke-width="2"/><text class="name" x="312.0" y="138" text-anchor="middle">Build</text><text class="who" x="312.0" y="159" text-anchor="middle">Claude Code</text><rect x="376" y="104" width="96" height="78" rx="10" fill="#161b22" stroke="#30363d"/><rect class="glow anim glow_3" x="376" y="104" width="96" height="78" rx="10" fill="#12261a" stroke="#3fb950" stroke-width="2"/><text class="name" x="424.0" y="138" text-anchor="middle">Guard</text><text class="who" x="424.0" y="159" text-anchor="middle">git check</text><rect x="488" y="104" width="96" height="78" rx="10" fill="#161b22" stroke="#30363d"/><rect class="glow anim glow_4" x="488" y="104" width="96" height="78" rx="10" fill="#12261a" stroke="#3fb950" stroke-width="2"/><text class="name" x="536.0" y="138" text-anchor="middle">Verify</text><text class="who" x="536.0" y="159" text-anchor="middle">your tests</text><rect x="600" y="104" width="96" height="78" rx="10" fill="#161b22" stroke="#30363d"/><rect class="glow anim glow_5" x="600" y="104" width="96" height="78" rx="10" fill="#1c1f3d" stroke="#8b93ff" stroke-width="2"/><text class="name" x="648.0" y="138" text-anchor="middle">Review</text><text class="who" x="648.0" y="159" text-anchor="middle">Codex advises</text><rect x="712" y="104" width="96" height="78" rx="10" fill="#161b22" stroke="#30363d"/><rect class="glow anim glow_6" x="712" y="104" width="96" height="78" rx="10" fill="#1c1f3d" stroke="#8b93ff" stroke-width="2"/><text class="name" x="760.0" y="138" text-anchor="middle">Explain</text><text class="who" x="760.0" y="159" text-anchor="middle">your words</text><rect x="824" y="104" width="96" height="78" rx="10" fill="#161b22" stroke="#30363d"/><rect class="glow anim glow_7" x="824" y="104" width="96" height="78" rx="10" fill="#12261a" stroke="#3fb950" stroke-width="2"/><text class="name" x="872.0" y="138" text-anchor="middle">Merge</text><text class="who" x="872.0" y="159" text-anchor="middle">you commit</text><path d="M88.0 222 H872.0" stroke="#30363d" stroke-width="2" stroke-linecap="round" stroke-dasharray="1 7"/><g class="anim tokenfade"><g class="token anim" style="transform: translate(36.0px, 209px)"><rect width="104" height="26" rx="13" fill="#e6edf3"/><text class="tok" x="52" y="17" text-anchor="middle">ticket T012</text></g></g><path d="M40 258 H920" stroke="#30363d" stroke-width="1"/><g class="cap anim cap_0"><circle cx="46" cy="281" r="5" fill="#8b93ff"/><text x="60" y="286"><tspan class="state" fill="#8b93ff">BRIEF</tspan><tspan class="desc" dx="12">you write the goal and a few examples</tspan></text></g><g class="cap anim cap_1"><circle cx="46" cy="281" r="5" fill="#8b93ff"/><text x="60" y="286"><tspan class="state" fill="#8b93ff">SPEC</tspan><tspan class="desc" dx="12">Claude drafts the spec and failing tests. You approve and commit them</tspan></text></g><g class="cap anim cap_2"><circle cx="46" cy="281" r="5" fill="#8b93ff"/><text x="60" y="286"><tspan class="state" fill="#8b93ff">BUILD</tspan><tspan class="desc" dx="12">Claude Code builds in a throwaway clone that cannot push</tspan></text></g><g class="cap anim cap_3"><circle cx="46" cy="281" r="5" fill="#3fb950"/><text x="60" y="286"><tspan class="state" fill="#3fb950">GUARD</tspan><tspan class="desc" dx="12">git state compared before and after. Nothing moved</tspan></text></g><g class="cap anim cap_4"><circle cx="46" cy="281" r="5" fill="#3fb950"/><text x="60" y="286"><tspan class="state" fill="#3fb950">VERIFY</tspan><tspan class="desc" dx="12">your tests are restored from the base commit, then run. Green</tspan></text></g><g class="cap anim cap_5"><circle cx="46" cy="281" r="5" fill="#8b93ff"/><text x="60" y="286"><tspan class="state" fill="#8b93ff">REVIEW</tspan><tspan class="desc" dx="12">Codex reads the spec, the patch and the test output. Advice only</tspan></text></g><g class="cap anim cap_6"><circle cx="46" cy="281" r="5" fill="#8b93ff"/><text x="60" y="286"><tspan class="state" fill="#8b93ff">EXPLAIN</tspan><tspan class="desc" dx="12">you explain each file in your own words, then see what you missed</tspan></text></g><g class="cap anim cap_7"><circle cx="46" cy="281" r="5" fill="#3fb950"/><text x="60" y="286"><tspan class="state" fill="#3fb950">PASS</tspan><tspan class="desc" dx="12">you apply the patch, then commit and push. Bots never commit</tspan></text></g><text class="desc static" x="40" y="286">Brief, tests, build in a clone, guard, verify, review, then you explain and merge. Bots never commit or push.</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 416" width="960" height="416" role="img" aria-labelledby="t d">
+<title id="t">An agent in a loop, inside a harness</title>
+<desc id="d">Animated diagram of how Botkit works. A person writes a brief, Claude drafts a spec and tests, and the person approves them. Inside the Botkit harness, Claude Code works in a loop: it reads the task, writes code and runs the tests, and goes round until the tests pass. The harness gives it only the tools the job needs, a throwaway copy of the repo and a written guide. A ticket then passes three checks: the git guard, the approved tests, and an AI review that only advises. At the explain gate a person decides, and a person commits the merge. Bots never do. A failed run or a violation lands nothing and goes back to the ticket.</desc>
+<style>
+.title { font: 600 15px -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; fill: #e6edf3; }
+.key { font: 400 12.5px -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; fill: #9198a1; }
+.cap { font: 600 13.4px -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; letter-spacing: 0.75px; fill: #58a6ff; }
+.mono { font: 400 13px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #e6edf3; }
+.tools { font: 400 13px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #58a6ff; }
+.body { font: 400 13.2px -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; fill: #9198a1; }
+.agent { font: 700 15.4px -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; fill: #f0883e; }
+.fail { font: 400 13.2px -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; fill: #f85149; }
+.done { font: 700 15.4px -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; fill: #3fb950; }
+.anim { animation-iteration-count: infinite; animation-timing-function: linear; }
+.orbit { animation-name: orbit; animation-duration: 4s; }
+.tk, .merged { opacity: 0; animation-duration: 5s; }
+.tk_in { animation-name: tk_in; }
+.tk_out { animation-name: tk_out; }
+.tk_gate { animation-name: tk_gate; }
+.merged { animation-name: merged; }
+@media (prefers-reduced-motion: reduce) { .anim { animation: none !important; } }
+@keyframes orbit {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+@keyframes tk_in {
+  0%, 9.9% { transform: translate(135.68px, 256px); opacity: 0; }
+  10% { transform: translate(135.68px, 256px); opacity: 1; }
+  30.4% { transform: translate(202.78px, 256px); opacity: 1; }
+  38.4% { transform: translate(224.78px, 256px); opacity: 0.1; }
+  40%, 100% { transform: translate(229.18px, 256px); opacity: 0; }
+}
+@keyframes tk_out {
+  0%, 10% { transform: translate(630.68px, 212px); opacity: 0; }
+  18.4% { transform: translate(653.78px, 212px); opacity: 1; }
+  19.2% { transform: translate(655.98px, 212px); opacity: 1; }
+  20.8% { transform: translate(664.5px, 212px); opacity: 1; }
+  22.4% { transform: translate(677.15px, 212px); opacity: 1; }
+  23.4% { transform: translate(685.4px, 212px); opacity: 1; }
+  23.5%, 100% { transform: translate(685.4px, 212px); opacity: 0; }
+}
+@keyframes tk_gate {
+  0%, 34.7% { transform: translate(775.33px, 212px); opacity: 0; }
+  34.8% { transform: translate(775.33px, 212px); opacity: 1; }
+  44% { transform: translate(847.93px, 212px); opacity: 1; }
+  56.8% { transform: translate(847.93px, 212px); opacity: 1; }
+  74.4% { transform: translate(847.93px, 291.48px); opacity: 1; }
+  74.5%, 100% { transform: translate(847.93px, 291.48px); opacity: 0; }
+}
+@keyframes merged {
+  0%, 67.5% { opacity: 0; }
+  73.6% { opacity: 1; }
+  92% { opacity: 1; }
+  100% { opacity: 0; }
+}
+</style>
+<!-- Dot grid, and the three regions the moving tickets are clipped to -->
+<defs>
+<pattern id="dots" x="26.36" y="51.54" width="13.2" height="13.2" patternUnits="userSpaceOnUse"><circle cx="6.6" cy="6.6" r="0.83" fill="#21262d"/></pattern>
+<clipPath id="past_spec"><rect x="170.6" y="0" width="789.4" height="416"/></clipPath>
+<clipPath id="before_checks"><rect x="0" y="0" width="683.75" height="416"/></clipPath>
+<clipPath id="past_checks"><rect x="810.25" y="0" width="149.75" height="291.48"/></clipPath>
+</defs>
+<!-- Card and background -->
+<rect x="0.5" y="0.5" width="959" height="415" rx="12" fill="#0d1117" stroke="#30363d"/>
+<rect x="26.36" y="51.54" width="924" height="356.4" fill="url(#dots)"/>
+<!-- Header: title and legend -->
+<text class="title" x="32" y="42">An agent in a loop, inside a harness</text>
+<circle cx="724.5" cy="37.6" r="3.6" fill="#f0883e"/>
+<text class="key" x="733.5" y="42">AI agent</text>
+<rect x="797.5" y="34" width="7.2" height="7.2" rx="1" fill="#58a6ff"/>
+<text class="key" x="810.5" y="42">Botkit</text>
+<circle cx="865.5" cy="37.6" r="3.6" fill="#e6edf3"/>
+<text class="key" x="874.5" y="42">a person</text>
+<!-- Fail path, from under the checks back up into the spec -->
+<path d="M747 289.83 V390.2 H100.75 V327.23" fill="none" stroke="#f85149" stroke-width="1.65" stroke-dasharray="6.6 5.5"/>
+<path d="M100.75 320.62 L103.78 326.68 L97.73 326.68 Z" fill="#f85149"/>
+<text class="fail" x="213.78" y="377.83">FAIL or VIOLATION: nothing lands. Fix the ticket, run it again.</text>
+<!-- Arrows between the stages -->
+<path d="M100.75 199.07 L100.75 215.03 M170.6 266.73 L192.05 266.73 M665.6 222.73 L674.4 222.73 M811.35 222.73 L822.9 222.73 M865.25 256.83 L865.25 282.12" fill="none" stroke="#e6edf3" stroke-width="2.2"/>
+<path d="M100.75 223.28 L96.62 214.48 L104.88 214.48 Z M200.3 266.73 L191.5 270.85 L191.5 262.6 Z M682.65 222.73 L673.85 226.85 L673.85 218.6 Z M831.15 222.73 L822.35 226.85 L822.35 218.6 Z M865.25 290.38 L861.13 281.58 L869.38 281.58 Z" fill="#e6edf3"/>
+<!-- Botkit harness: frame, tool chips on top, sandbox and rules tabs below -->
+<rect x="202.5" y="93.47" width="462" height="258.5" rx="15.4" fill="#161b22" stroke="#58a6ff" stroke-width="2.2"/>
+<rect x="209.1" y="100.08" width="448.8" height="245.3" rx="11" fill="none" stroke="#27496f" stroke-width="0.83"/>
+<rect x="505.14" y="88.11" width="23.65" height="10.45" rx="2.75" fill="#161b22" stroke="#58a6ff" stroke-width="1.1"/>
+<rect x="535.94" y="88.11" width="23.65" height="10.45" rx="2.75" fill="#161b22" stroke="#58a6ff" stroke-width="1.1"/>
+<rect x="566.74" y="88.11" width="23.65" height="10.45" rx="2.75" fill="#161b22" stroke="#58a6ff" stroke-width="1.1"/>
+<rect x="241.14" y="345.51" width="65.45" height="11.55" rx="2.75" fill="#21262d" stroke="#58a6ff" stroke-width="1.1"/>
+<rect x="527.14" y="345.51" width="65.45" height="11.55" rx="2.75" fill="#21262d" stroke="#58a6ff" stroke-width="1.1"/>
+<text class="cap" x="213.78" y="80">BOTKIT HARNESS</text>
+<text class="tools" x="389.5" y="80.28">tools: only what the job needs</text>
+<!-- The loop: context, act, verify -->
+<circle cx="433.5" cy="219.98" r="41.8" fill="#1a2b45"/>
+<path d="M442.69 154.62 A66 66 0 0 1 498.18 206.82 M498.86 229.16 A66 66 0 0 1 368.82 233.13 M368.22 210.22 A66 66 0 0 1 420.34 155.3" fill="none" stroke="#58a6ff" stroke-width="1.93"/>
+<path d="M499.27 214.45 L502.36 205.34 L493.75 207.17 Z M367.73 225.5 L364.64 234.61 L373.25 232.78 Z M427.98 154.21 L418.86 151.11 L420.69 159.72 Z" fill="#58a6ff"/>
+<circle cx="433.5" cy="153.98" r="5.5" fill="#161b22" stroke="#58a6ff" stroke-width="2.2"/>
+<circle cx="499.5" cy="219.98" r="5.5" fill="#161b22" stroke="#58a6ff" stroke-width="2.2"/>
+<circle cx="367.5" cy="219.98" r="5.5" fill="#161b22" stroke="#58a6ff" stroke-width="2.2"/>
+<text class="mono" x="433.5" y="122.9" text-anchor="middle">context</text>
+<text class="body" x="433.5" y="141.6" text-anchor="middle">reads the task</text>
+<text class="mono" x="356.5" y="214.2" text-anchor="end">verify</text>
+<text class="body" x="356.5" y="232.9" text-anchor="end">runs the tests</text>
+<text class="mono" x="511.88" y="214.2">act</text>
+<text class="body" x="511.6" y="232.9">writes code</text>
+<text class="agent" x="433.5" y="308.25" text-anchor="middle">Claude Code</text>
+<text class="body" x="518.2" y="277.73">goes round until the</text>
+<text class="body" x="518.2" y="296.43">tests pass</text>
+<text class="body" x="219.28" y="332.73">sandbox &#183; a throwaway copy of the repo</text>
+<text class="body" x="500.05" y="332.73">rules &#183; a written guide</text>
+<!-- Moving: Claude Code, the dot that goes round the loop -->
+<g transform="translate(433.5 219.98)"><g class="anim orbit"><circle cx="0" cy="-66" r="6.6" fill="#f0883e"/></g></g>
+<!-- Brief and spec -->
+<rect x="32.55" y="121.53" width="137.5" height="55.55" rx="6.6" fill="#161b22" stroke="#30363d" stroke-width="1.1"/>
+<text class="mono" x="43" y="143.8">01 &#183; brief</text>
+<text class="body" x="43" y="164.43">we write the goal</text>
+<rect x="32.55" y="226.03" width="137.5" height="92.4" rx="6.6" fill="#161b22" stroke="#30363d" stroke-width="1.1"/>
+<text class="mono" x="43" y="248.03">02 &#183; spec</text>
+<text class="body" x="43" y="269.2">spec and tests:</text>
+<text class="body" x="43" y="287.35">Claude drafts, we</text>
+<text class="body" x="43" y="305.5">approve</text>
+<!-- Moving: a ticket goes from the spec into the harness -->
+<g clip-path="url(#past_spec)"><g class="anim tk tk_in" style="transform: translate(135.68px, 256px)"><rect x="0.83" y="0.83" width="33.28" height="19.8" rx="4.4" fill="#161b22" stroke="#e6edf3" stroke-width="1.65"/><path d="M7.15 7.56 H23.1" stroke="#58a6ff" stroke-width="2.48" stroke-linecap="round"/><path d="M7.15 13.34 H28.05" stroke="#6e7681" stroke-width="2.48" stroke-linecap="round"/></g></g>
+<!-- 3 checks -->
+<rect x="684.58" y="163.05" width="124.85" height="116.05" rx="6.6" fill="#161b22" stroke="#e6edf3" stroke-width="1.65"/>
+<text class="mono" x="696.4" y="185.6">3 checks</text>
+<path d="M698.6 201.82 L701.62 204.58 L706.3 199.07 M698.6 222.45 L701.62 225.2 L706.3 219.7" fill="none" stroke="#3fb950" stroke-width="1.43" stroke-linecap="round" stroke-linejoin="round"/>
+<text class="body" x="712.08" y="206.23">git guard</text>
+<text class="body" x="712.08" y="226.85">our tests</text>
+<text class="body" x="696.95" y="247.2">&#183; AI review,</text>
+<text class="body" x="696.68" y="265.62">advice only</text>
+<!-- Moving: a ticket leaves the harness and goes into the checks -->
+<g clip-path="url(#before_checks)"><g class="anim tk tk_out" style="transform: translate(630.68px, 212px)"><rect x="0.83" y="0.83" width="33.28" height="19.8" rx="4.4" fill="#161b22" stroke="#e6edf3" stroke-width="1.65"/><path d="M7.15 7.56 H23.1" stroke="#58a6ff" stroke-width="2.48" stroke-linecap="round"/><path d="M7.15 13.34 H28.05" stroke="#6e7681" stroke-width="2.48" stroke-linecap="round"/></g></g>
+<!-- Explain gate: a person decides -->
+<text class="mono" x="882.85" y="140.78" text-anchor="middle">explain gate</text>
+<text class="body" x="882.85" y="158.93" text-anchor="middle">a person decides</text>
+<circle cx="865.25" cy="222.73" r="34.1" fill="#e6edf3"/>
+<circle cx="865.25" cy="210.21" r="9.13" fill="#1a7f37"/>
+<path d="M848.2 240.88 V236.48 C848.2 228.23 855.35 223.28 865.25 223.28 C875.15 223.28 882.3 228.23 882.3 236.48 V240.88 Z" fill="#1a7f37"/>
+<!-- Merge, with a glow that shows when a ticket lands -->
+<rect class="anim merged" x="798.15" y="285.98" width="134.2" height="87.45" rx="12.1" fill="#3fb950" fill-opacity="0.3"/>
+<rect x="804.48" y="292.3" width="121.55" height="74.8" rx="6.6" fill="#12261a" stroke="#3fb950" stroke-width="1.65"/>
+<text class="mono" x="815.2" y="314.58">merge</text>
+<text class="body" x="815.2" y="335.75">we commit.</text>
+<text class="body" x="815.2" y="353.9">Bots never do.</text>
+<!-- Moving: the ticket comes out of the checks, rests on the person, then drops into merge -->
+<g clip-path="url(#past_checks)"><g class="anim tk tk_gate" style="transform: translate(775.33px, 212px)"><rect x="0.83" y="0.83" width="33.28" height="19.8" rx="4.4" fill="#161b22" stroke="#e6edf3" stroke-width="1.65"/><path d="M7.15 7.56 H23.1" stroke="#58a6ff" stroke-width="2.48" stroke-linecap="round"/><path d="M7.15 13.34 H28.05" stroke="#6e7681" stroke-width="2.48" stroke-linecap="round"/></g></g>
+<!-- Moving: the merged mark -->
+<g class="anim merged"><path d="M830.6 385.25 L834.18 388.55 L839.68 381.68" fill="none" stroke="#3fb950" stroke-width="1.98" stroke-linecap="round" stroke-linejoin="round"/><text class="done" x="846" y="389.65">merged</text></g>
+</svg>
