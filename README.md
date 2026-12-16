@@ -28,7 +28,7 @@
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/assets/pipeline-dark.svg">
     <source media="(prefers-color-scheme: light)" srcset="docs/assets/pipeline-light.svg">
-    <img src="docs/assets/pipeline-light.svg" width="100%" alt="Animated diagram of one ticket moving through Botkit: a brief, tests the human approves, a build by Claude Code inside a throwaway clone, a git state guard, the human's tests, an advisory review by Codex, the human's explanation in their own words, and a merge the human commits.">
+    <img src="docs/assets/pipeline-light.svg" width="100%" alt="Animated diagram of how Botkit works. A brief and an approved spec go into the Botkit harness, where Claude Code loops through reading the task, writing code and running the tests until they pass. A ticket then moves through three checks (the git guard, the approved tests and an AI review that only advises) and an explain gate where a person decides, and a person commits the merge. A failed run or a violation lands nothing and goes back to the ticket.">
   </picture>
 </p>
 
